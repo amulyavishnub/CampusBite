@@ -1,0 +1,58 @@
+{% extends "base_student.html" %}
+
+{% block title %}CampusBite | Food Menu{% endblock %}
+{% block breadcrumb %}Browse Menu{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <span class="section-kicker">FRESH FROM THE KITCHEN</span>
+    <h1>Campus Canteen Menu</h1>
+    <p>Filter by category, search your cravings, or add dishes directly to your pickup tray.</p>
+  </div>
+  <form class="dashboard-search-bar" id="menu-search-form" onsubmit="event.preventDefault();">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b7f71" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" id="menu-search-input" placeholder="Search food name or ingredient...">
+  </form>
+</section>
+
+<!-- Popular Items Section -->
+<section style="margin-bottom: 24px;">
+  <div class="section-heading" style="margin-bottom: 12px;">
+    <div>
+      <span class="section-kicker">MOST ORDERED TODAY</span>
+      <h2 style="font-size:17px;">Popular Picks</h2>
+    </div>
+  </div>
+  <div class="popular-strip" id="menu-popular-strip"></div>
+</section>
+
+<!-- Filters & Sort Toolbar -->
+<section class="menu-toolbar">
+  <div class="category-pills" id="menu-category-pills"></div>
+
+  <div class="menu-controls">
+    <label class="veg-toggle">
+      <input type="checkbox" id="menu-veg-only">
+      <span class="diet-badge"></span>
+      <span>Veg only</span>
+    </label>
+
+    <select class="select-control" id="menu-sort-select" aria-label="Sort menu items">
+      <option value="popular">Sort: Popular first</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name-asc">Name: A to Z</option>
+    </select>
+  </div>
+</section>
+
+<div id="menu-results-meta" style="margin-bottom:14px;font-size:12px;color:var(--muted);font-weight:600;"></div>
+
+<!-- Menu Grid -->
+<section class="menu-grid" id="menu-grid"></section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+{% endblock %}

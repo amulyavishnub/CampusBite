@@ -1,0 +1,79 @@
+{% extends "base_admin.html" %}
+
+{% block title %}CampusBite Admin | Crowd &amp; Queue{% endblock %}
+{% block breadcrumb %}Crowd &amp; Queue{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <span class="section-kicker">LIVE CANTEEN METRICS</span>
+    <h1>Crowd &amp; Menu Availability</h1>
+    <p>Update live canteen crowd level, estimated wait time, and quickly mark dishes sold out during rush hours.</p>
+  </div>
+</section>
+
+<section class="admin-grid-2">
+  <article class="card admin-panel-card">
+    <div class="panel-head">
+      <h2>Crowd Level &amp; Wait Time</h2>
+      <span class="badge badge-accent" id="crowd-live-pill">Moderate</span>
+    </div>
+
+    <form id="admin-crowd-form" class="auth-form">
+      <div class="form-field">
+        <label>Select current crowd level</label>
+        <div class="crowd-selector-grid" id="crowd-level-choices">
+          <button type="button" class="crowd-choice" data-crowd-choice="Quiet">
+            <strong>Quiet</strong>
+            <small>Minimal queue · 3–6 min wait</small>
+          </button>
+          <button type="button" class="crowd-choice" data-crowd-choice="Moderate">
+            <strong>Moderate</strong>
+            <small>Steady lunch flow · 10–15 min</small>
+          </button>
+          <button type="button" class="crowd-choice" data-crowd-choice="Busy">
+            <strong>Busy</strong>
+            <small>Peak break rush · 18–25 min</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-grid-2" style="margin-top:8px;">
+        <div class="form-field">
+          <label for="crowd-wait-input">Estimated wait time (minutes)</label>
+          <div class="input-wrap">
+            <input id="crowd-wait-input" type="number" min="1" max="60" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="crowd-counters-input">Active counters</label>
+          <div class="input-wrap">
+            <input id="crowd-counters-input" type="text" placeholder="e.g., 3 of 4 counters open" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="crowd-note-input">Student status banner note</label>
+        <div class="input-wrap">
+          <input id="crowd-note-input" type="text" placeholder="Short tip shown on student dashboard">
+        </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit" style="margin-top:6px;">Save Crowd &amp; Queue Settings</button>
+    </form>
+  </article>
+
+  <article class="card admin-panel-card">
+    <div class="panel-head">
+      <h2>Quick Sold-Out Toggles</h2>
+      <a class="view-all" href="{{ url_for('admin_menu') }}">Full food editor →</a>
+    </div>
+    <div id="crowd-quick-menu-list"></div>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base_student.html" %}
+
+{% block title %}CampusBite | Order Tracking{% endblock %}
+{% block breadcrumb %}Track Order{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <span class="section-kicker">LIVE QUEUE TRACKER</span>
+    <h1>Order Status &amp; Pickup Pass</h1>
+    <p>Follow every preparation stage from kitchen acceptance to express pickup.</p>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <label for="track-order-select" style="font-size:12px;font-weight:700;color:var(--muted);">Viewing order:</label>
+    <select class="select-control" id="track-order-select"></select>
+  </div>
+</section>
+
+<section id="track-order-container" data-initial-order-id="{{ order_id or '' }}"></section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/orders.js') }}"></script>
+{% endblock %}

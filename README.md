@@ -1,1 +1,0 @@
-# Canteen-Management-and-Waste-Reduction-System

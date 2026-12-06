@@ -1,0 +1,144 @@
+{% extends "base_student.html" %}
+
+{% block title %}CampusBite | My Profile{% endblock %}
+{% block breadcrumb %}My Profile{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <span class="section-kicker">CAMPUS ACCOUNT</span>
+    <h1>Profile &amp; Preferences</h1>
+    <p>Keep your Mail ID, contact number, and department details up to date for pickup alerts.</p>
+  </div>
+  <button class="btn btn-danger btn-sm" type="button" id="profile-logout-btn">Sign out</button>
+</section>
+
+<section class="profile-grid">
+  <aside class="card profile-summary-card">
+    <div class="profile-avatar-lg" id="profile-avatar-initials">CB</div>
+    <h2 id="profile-display-name" style="margin:0 0 4px;font:800 20px var(--font-heading);">Loading...</h2>
+    <p id="profile-display-email" style="margin:0 0 12px;color:var(--accent-dark);font-weight:700;font-size:13px;word-break:break-word;">—</p>
+    <span class="badge badge-accent" id="profile-display-dept">—</span>
+
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <strong id="profile-stat-orders" style="display:block;font:800 20px var(--font-heading);">0</strong>
+        <small style="color:var(--muted);font-size:11px;">Total Orders</small>
+      </div>
+      <div>
+        <strong id="profile-stat-year" style="display:block;font:800 15px var(--font-heading);margin-top:4px;">—</strong>
+        <small style="color:var(--muted);font-size:11px;" id="profile-stat-year-label">Role / Year</small>
+      </div>
+    </div>
+  </aside>
+
+  <div style="display:grid;gap:18px;">
+    <div class="card profile-form-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+        <div>
+          <h2 style="margin:0;font:800 18px var(--font-heading);">Account Details</h2>
+          <small style="color:var(--muted);">Used on your pre-booked pickup receipts and QR pass</small>
+        </div>
+        <button class="btn btn-soft btn-sm" type="button" id="toggle-edit-profile">Edit profile</button>
+      </div>
+
+      <form id="profile-form" class="auth-form" novalidate>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="prof-name">Full name</label>
+            <div class="input-wrap"><input id="prof-name" type="text" disabled required></div>
+            <span class="field-error" id="prof-name-error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="prof-role">Account type</label>
+            <div class="input-wrap"><input id="prof-role" type="text" disabled readonly></div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="prof-email">Mail ID</label>
+            <div class="input-wrap"><input id="prof-email" type="email" disabled required></div>
+            <span class="field-error" id="prof-email-error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="prof-phone">Phone number</label>
+            <div class="input-wrap"><input id="prof-phone" type="tel" disabled required></div>
+            <span class="field-error" id="prof-phone-error"></span>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="prof-dept">Department</label>
+            <div class="input-wrap">
+              <select id="prof-dept" disabled required>
+                <option value="Computer Science & Engg">Computer Science &amp; Engg</option>
+                <option value="Data Science">Data Science</option>
+                <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                <option value="IOT & Cyber Security">IOT &amp; Cyber Security</option>
+                <option value="Information Science">Information Science</option>
+                <option value="Electronics & Comm">Electronics &amp; Comm</option>
+                <option value="Electronics & Telecommunication">Electronics &amp; Telecommunication</option>
+                <option value="Electronics & Instrumentation">Electronics &amp; Instrumentation</option>
+                <option value="Mechanical Engg">Mechanical Engg</option>
+                <option value="Civil Engg">Civil Engg</option>
+                <option value="Administration & Staff">Administration &amp; Staff</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field" id="prof-year-field">
+            <label for="prof-year">Year of study</label>
+            <div class="input-wrap">
+              <select id="prof-year" disabled required>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="Not applicable">Not applicable</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="profile-save-actions" style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;" hidden>
+          <button class="btn btn-secondary btn-sm" type="button" id="cancel-edit-profile">Cancel</button>
+          <button class="btn btn-primary btn-sm" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card profile-form-card">
+      <div style="margin-bottom:16px;">
+        <h2 style="margin:0;font:800 18px var(--font-heading);">Security &amp; Password</h2>
+        <small style="color:var(--muted);">Update your CampusBite account password</small>
+      </div>
+      <form id="password-form" class="auth-form" novalidate>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cur-password">Current password</label>
+            <div class="input-wrap"><input id="cur-password" type="password" placeholder="Enter current password" required></div>
+            <span class="field-error" id="cur-password-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="new-password">New password</label>
+            <div class="input-wrap"><input id="new-password" type="password" placeholder="Min 8 characters" minlength="8" required></div>
+            <span class="field-error" id="new-password-error"></span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn btn-secondary btn-sm" type="submit">Update password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

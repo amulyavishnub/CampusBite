@@ -1,0 +1,47 @@
+{% extends "base_admin.html" %}
+
+{% block title %}CampusBite Admin | Order Management{% endblock %}
+{% block breadcrumb %}Order Management{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <span class="section-kicker">KITCHEN QUEUE</span>
+    <h1>Incoming Orders</h1>
+    <p>Update order progress stages in real time and verify pickup QR passes at Express Counter 1.</p>
+  </div>
+  <form id="verify-qr-form" class="dashboard-search-bar" style="max-width:360px;">
+    <input type="text" id="verify-qr-input" placeholder="Enter Order ID or QR Token (e.g. CB-2026-...)" required>
+    <button class="btn btn-primary btn-sm" type="submit">Verify QR</button>
+  </form>
+</section>
+
+<section class="menu-toolbar">
+  <div class="category-pills" id="admin-order-status-pills"></div>
+  <div class="menu-controls">
+    <input class="select-control" id="admin-order-search" type="search" placeholder="Search order ID, customer, mail ID or role..." style="min-width:250px;">
+  </div>
+</section>
+
+<article class="card admin-panel-card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer Details</th>
+          <th>Ordered Items</th>
+          <th>Pickup Slot</th>
+          <th>Total</th>
+          <th>Update Status</th>
+        </tr>
+      </thead>
+      <tbody id="admin-orders-table-body"></tbody>
+    </table>
+  </div>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

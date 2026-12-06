@@ -1,0 +1,146 @@
+{
+  "info": {
+    "name": "CampusBite API Collection",
+    "description": "REST API collection for CampusBite (Flask + SQLite + qrcode + Chart.js + UPI / Razorpay Payments).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Register Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"student\",\n  \"fullName\": \"Ananya Sharma\",\n  \"email\": \"ananya@college.edu\",\n  \"phone\": \"9876543210\",\n  \"department\": \"Information Science\",\n  \"year\": \"3rd Year\",\n  \"password\": \"Student@123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Register Staff",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"staff\",\n  \"fullName\": \"Prof. Rajesh Kumar\",\n  \"email\": \"rajesh.staff@college.edu\",\n  \"phone\": \"9876543211\",\n  \"department\": \"Computer Science & Engg\",\n  \"password\": \"Staff@123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Login (Student / Staff / Admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"admin\",\n  \"email\": \"admin@campusbite.edu\",\n  \"password\": \"Admin@123\",\n  \"remember\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Configure Merchant UPI & Razorpay (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"upiId\": \"canteen@okicici\",\n  \"merchantName\": \"CampusBite Canteen\",\n  \"razorpayKeyId\": \"\",\n  \"razorpayKeySecret\": \"\"\n}"
+        },
+        "url": "{{baseUrl}}/api/admin/payment-settings"
+      }
+    },
+    {
+      "name": "Get Payment Config",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payments/config"
+      }
+    },
+    {
+      "name": "Get Menu",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/menu"
+      }
+    },
+    {
+      "name": "Add Item to Cart",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemId\": \"item-masala-dosa\",\n  \"qty\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/cart"
+      }
+    },
+    {
+      "name": "Place Order (UPI Payment)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pickupDate\": \"2026-12-01\",\n  \"pickupSlot\": \"12:45 PM – 01:00 PM\",\n  \"instructions\": \"Extra sambar\",\n  \"paymentMethod\": \"UPI Payment\"\n}"
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Submit UPI UTR Reference",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"CB-2026-0001\",\n  \"utr\": \"432198765432\"\n}"
+        },
+        "url": "{{baseUrl}}/api/payments/upi/submit-utr"
+      }
+    },
+    {
+      "name": "Verify UPI Payment (Admin)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"paymentStatus\": \"Paid\"\n}"
+        },
+        "url": "{{baseUrl}}/api/orders/CB-2026-0001/payment"
+      }
+    },
+    {
+      "name": "Get Admin Analytics (Chart.js)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/admin/analytics"
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    }
+  ]
+}

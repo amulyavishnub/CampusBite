@@ -1,0 +1,112 @@
+{% extends "base_admin.html" %}
+
+{% block title %}CampusBite Admin | UPI &amp; Payments{% endblock %}
+{% block breadcrumb %}UPI &amp; Payments{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <span class="section-kicker">ONLINE PAYMENTS</span>
+    <h1>UPI &amp; Payment Gateway Setup</h1>
+    <p>Configure your canteen Merchant UPI ID for instant QR/app payments, optionally connect Razorpay, and verify incoming UPI UTR numbers.</p>
+  </div>
+</section>
+
+<section class="admin-grid-2">
+  <article class="card admin-panel-card">
+    <div class="panel-head">
+      <div>
+        <h2>Merchant UPI &amp; Gateway Settings</h2>
+        <small style="color:var(--muted);">Used to generate live NPCI UPI QR codes &amp; Razorpay online checkout</small>
+      </div>
+      <span class="badge badge-neutral" id="upi-status-badge">Checking...</span>
+    </div>
+
+    <form id="admin-payment-settings-form" class="auth-form" novalidate>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="pay-upi-id">Merchant UPI ID (VPA)</label>
+          <div class="input-wrap">
+            <input id="pay-upi-id" type="text" placeholder="e.g., canteen@okicici or merchant@ybl">
+          </div>
+          <small style="color:var(--muted);font-size:11px;">Students &amp; staff scan a dynamic QR code paying directly to this UPI ID.</small>
+        </div>
+
+        <div class="form-field">
+          <label for="pay-merchant-name">Merchant Display Name</label>
+          <div class="input-wrap">
+            <input id="pay-merchant-name" type="text" placeholder="CampusBite Canteen" required>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;padding-top:14px;border-top:1px solid var(--line-soft);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <strong style="font-size:13px;">Razorpay UPI Gateway (Optional — Auto-Verified Online Payments)</strong>
+            <small style="display:block;color:var(--muted);font-size:11px;">Add your Razorpay Key ID &amp; Key Secret for automatic instant UPI verification.</small>
+          </div>
+          <span class="badge badge-neutral" id="rzp-status-badge">Not Configured</span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="pay-rzp-key">Razorpay Key ID</label>
+            <div class="input-wrap">
+              <input id="pay-rzp-key" type="text" placeholder="rzp_live_... or rzp_test_...">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="pay-rzp-secret">Razorpay Key Secret</label>
+            <div class="input-wrap">
+              <input id="pay-rzp-secret" type="password" placeholder="Leave blank to keep existing secret">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px;">
+        <button class="btn btn-primary" type="submit">Save Payment Settings</button>
+      </div>
+    </form>
+  </article>
+
+  <article class="card admin-panel-card">
+    <div class="panel-head">
+      <h2>Live UPI QR Preview</h2>
+      <span class="badge badge-accent">PYTHON QRCODE</span>
+    </div>
+    <div id="admin-upi-preview-box" style="text-align:center;padding:12px 0;">
+      <p style="color:var(--muted);font-size:13px;">Save a Merchant UPI ID to preview the scannable NPCI UPI QR code.</p>
+    </div>
+  </article>
+</section>
+
+<article class="card admin-panel-card" style="margin-top:18px;">
+  <div class="panel-head">
+    <div>
+      <h2>UPI Payment Verification Queue</h2>
+      <small style="color:var(--muted);">Verify customer-submitted 12-digit UTR numbers or mark UPI payments settled</small>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Amount</th>
+          <th>UPI Ref / UTR</th>
+          <th>Payment Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="admin-upi-orders-body"></tbody>
+    </table>
+  </div>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

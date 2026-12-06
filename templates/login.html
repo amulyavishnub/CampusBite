@@ -1,0 +1,143 @@
+{% extends "base_auth.html" %}
+
+{% block title %}CampusBite | Sign In{% endblock %}
+
+{% block content %}
+<main class="auth-layout">
+  <section class="brand-panel">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-mark">C</span>
+      <span>campus<span class="brand-light">bite</span></span>
+    </a>
+
+    <div class="brand-copy">
+      <span class="eyebrow"><span class="live-dot"></span> SMART CAMPUS CANTEEN</span>
+      <h1>Good food.<br><span>Zero queue.</span></h1>
+      <p>Skip the lunch rush. Browse fresh campus meals, pre-book a 15-minute pickup slot, and collect your tray with a verified QR pass.</p>
+    </div>
+
+    <div class="auth-food-showcase" aria-hidden="true">
+      <div class="showcase-card">
+        <img src="{{ url_for('static', filename='images/masala_dosa.jpg') }}" alt="Masala Dosa">
+        <div class="showcase-caption"><span>Masala Dosa</span><span>₹55</span></div>
+      </div>
+      <div class="showcase-stack">
+        <div class="showcase-card">
+          <img src="{{ url_for('static', filename='images/grilled_sandwich.jpg') }}" alt="Grilled Sandwich">
+          <div class="showcase-caption"><span>Grilled Sandwich</span><span>₹60</span></div>
+        </div>
+        <div class="showcase-card">
+          <img src="{{ url_for('static', filename='images/cold_coffee.jpg') }}" alt="Iced Cold Coffee">
+          <div class="showcase-caption"><span>Cold Coffee</span><span>₹45</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-stack">
+      <div class="feature-item">
+        <span class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <div>
+          <strong>Scheduled 15-min pickup slots</strong>
+          <small>Pick a break window that fits your class or work schedule.</small>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <div>
+          <strong>Live crowd &amp; QR order tracking</strong>
+          <small>Check canteen wait times and show your QR token at Counter 1.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-footer">
+      <span>MADE FOR CAMPUS LIFE</span>
+      <span>© 2026 CAMPUSBITE</span>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <div class="mobile-brand">
+      <span class="brand-mark">C</span>
+      <span>campus<span class="brand-light">bite</span></span>
+    </div>
+
+    <div class="auth-card">
+      <div class="form-heading">
+        <span class="form-kicker">CAMPUS PORTAL</span>
+        <h2>Sign in to your account</h2>
+        <p>Choose your portal role and sign in using your registered Mail ID.</p>
+      </div>
+
+      <div class="role-tabs" id="login-role-tabs" role="tablist" aria-label="Select login portal">
+        <button type="button" class="role-tab active" data-login-role="student" role="tab" aria-selected="true">Student</button>
+        <button type="button" class="role-tab" data-login-role="staff" role="tab" aria-selected="false">Staff</button>
+        <button type="button" class="role-tab" data-login-role="admin" role="tab" aria-selected="false">Admin</button>
+      </div>
+
+      <div class="portal-helper-banner" id="login-portal-helper">
+        <div>
+          <strong id="portal-helper-title">Student Portal</strong>
+          <small id="portal-helper-desc">Demo: student@campusbite.edu · Student@123</small>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" id="fill-demo-credentials-btn">Fill Demo</button>
+      </div>
+
+      <div class="form-alert" id="login-alert" hidden></div>
+
+      <form class="auth-form" id="login-form" novalidate>
+        <input type="hidden" id="login-role" value="student">
+
+        <div class="form-field">
+          <label for="login-email">Mail ID</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <input id="login-email" type="email" placeholder="student@college.edu" autocomplete="email" required>
+          </div>
+          <span class="field-error" id="login-email-error"></span>
+        </div>
+
+        <div class="form-field">
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <a href="#" class="text-link" id="forgot-password-link">Forgot password?</a>
+          </div>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" aria-label="Show password" data-toggle-password="login-password">Show</button>
+          </div>
+          <span class="field-error" id="login-password-error"></span>
+        </div>
+
+        <div class="auth-options-row">
+          <label class="checkbox-row">
+            <input type="checkbox" id="remember-me">
+            <span>Remember my Mail ID on this browser</span>
+          </label>
+        </div>
+
+        <button class="primary-btn" type="submit" id="login-submit-btn">Sign in as Student →</button>
+      </form>
+
+      <div class="form-divider"><span>NEW STUDENT OR STAFF?</span></div>
+      <a class="secondary-btn" href="{{ url_for('register') }}">Create an account with Mail ID ↗</a>
+
+      <p class="form-note">Smart Campus Canteen Pre-Booking &amp; Queue Management System.</p>
+    </div>
+
+    <div class="panel-bottom">
+      <span>Canteen Support · Counter 1</span>
+      <span>STUDENT · STAFF · ADMIN PORTAL</span>
+    </div>
+  </section>
+</main>
+{% endblock %}

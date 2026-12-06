@@ -1,0 +1,21 @@
+{% extends "base_student.html" %}
+
+{% block title %}CampusBite | Shopping Cart{% endblock %}
+{% block breadcrumb %}Shopping Cart{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <span class="section-kicker">YOUR ORDER TRAY</span>
+    <h1>Shopping Cart</h1>
+    <p>Review quantities before selecting your canteen pickup slot.</p>
+  </div>
+  <a class="btn btn-secondary btn-sm" href="{{ url_for('menu') }}">← Continue shopping</a>
+</section>
+
+<section id="cart-page-container"></section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+{% endblock %}

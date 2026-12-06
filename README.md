@@ -1,5 +1,5 @@
 # CampusBite 🍽️
-### Smart Campus Canteen Management System
+### Canteen Management and Waste Reduction 
 
 CampusBite is a web-based canteen management system designed to make food ordering and pre-booking easier within college campuses. It helps students and staff order food online, schedule pickup slots and track orders while allowing administrators to manage canteen operations efficiently.
 
